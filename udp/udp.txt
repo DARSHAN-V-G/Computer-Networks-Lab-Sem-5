@@ -1,0 +1,120 @@
+Rohit, a computer networks student, is building a UDP-based Reverse DNS resolver to understand how IP addresses map back to domain names. He designs a local server that listens for IP queries and responds with the corresponding domain name using a static database. A client sends an IP address to this server and receives the resolved domain name in return. 
+
+
+
+Use the following predefined DNS table:
+
+		{"93.184.216.34", "example.com"},
+
+        {"142.250.190.14", "google.com"},
+
+        {"104.18.12.123", "openai.com"},
+
+        {"140.82.113.3", "github.com"},
+
+        {"98.137.11.163", "yahoo.com"},
+
+        {"176.32.103.205", "amazon.com"},
+
+        {"157.240.20.35", "facebook.com"},
+
+        {"17.172.224.47", "apple.com"},
+
+        {"40.113.200.201", "microsoft.com"},
+
+        {"52.26.14.20", "netflix.com"},
+
+        {"129.164.179.22", "nasa.gov"},
+
+        {"208.80.154.224", "wikipedia.org"}
+
+
+
+Write a program to help Rohit implement this client-server system using socket programming over UDP.
+
+
+Input 1 :
+142.250.190.14
+Output 1 :
+[Reverse DNS Server] Waiting for IP query...
+[Reverse DNS Client] Query sent for IP: 142.250.190.14
+[Reverse DNS Server] Query received for IP: 142.250.190.14
+[Reverse DNS Server] Sent domain: google.com
+[Reverse DNS Client] Domain received: google.com
+Input 2 :
+208.80.154.224
+Output 2 :
+[Reverse DNS Server] Waiting for IP query...
+[Reverse DNS Client] Query sent for IP: 208.80.154.224
+[Reverse DNS Server] Query received for IP: 208.80.154.224
+[Reverse DNS Server] Sent domain: wikipedia.org
+[Reverse DNS Client] Domain received: wikipedia.org
+Input 3 :
+1.1.1.1
+Output 3 :
+[Reverse DNS Server] Waiting for IP query...
+[Reverse DNS Client] Query sent for IP: 1.1.1.1
+[Reverse DNS Server] Query received for IP: 1.1.1.1
+[Reverse DNS Server] Sent domain: IP not found
+[Reverse DNS Client] Domain received: IP not found
+
+////////////////////////////////////////////////////////
+
+Dev is building a lightweight DNS resolver that mimics real-world domain-to-IP lookup behavior using UDP sockets. He has a local mock DNS server with a list of predefined domain records. When a user inputs a domain name, the DNS client sends a query to the server, which responds with the corresponding IP address if available or a default message otherwise. 
+
+
+
+The predefined DNS records are as follows:
+
+example.com-93.184.216.34
+
+google.com-142.250.190.14
+
+openai.com-104.18.12.123
+
+github.com-140.82.113.3
+
+yahoo.com-98.137.11.163
+
+amazon.com-176.32.103.205
+
+facebook.com-157.240.20.35
+
+apple.com-17.172.224.47
+
+microsoft.com-40.113.200.201
+
+netflix.com-52.26.14.20
+
+nasa.gov-129.164.179.22
+
+wikipedia.org-208.80.154.224
+
+
+
+Write a program to ensure that the domain name is queried over UDP, and the correct response is returned.
+
+Input 1 :
+google.com
+Output 1 :
+[DNS Server] Waiting for domain query...
+[DNS Server] Query received for domain: google.com
+[DNS Server] Sent IP: 142.250.190.14
+[DNS Client] Query sent for: google.com
+[DNS Client] IP received: 142.250.190.14
+Input 2 :
+unknown.com
+Output 2 :
+[DNS Server] Waiting for domain query...
+[DNS Server] Query received for domain: unknown.com
+[DNS Server] Sent IP: Domain not found
+[DNS Client] Query sent for: unknown.com
+[DNS Client] IP received: Domain not found
+Input 3 :
+wikipedia.org
+Output 3 :
+[DNS Server] Waiting for domain query...
+[DNS Server] Query received for domain: wikipedia.org
+[DNS Server] Sent IP: 208.80.154.224
+[DNS Client] Query sent for: wikipedia.org
+[DNS Client] IP received: 208.80.154.224

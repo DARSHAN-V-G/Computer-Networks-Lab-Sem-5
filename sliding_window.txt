@@ -1,0 +1,221 @@
+Problem Statement
+
+
+
+Kunal is simulating a simple sliding window protocol to transmit data frames between a sender and receiver using TCP sockets. 
+Given the window size and a list of frames to send, the sender transmits a set of frames per window, waits for acknowledgment 
+(ACK), and continues until all frames are sent. 
+The receiver listens for incoming frames, prints each received frame, and sends an acknowledgment for each. 
+
+Write a program to ensure this communication is performed correctly using sockets and window-based transmission.
+
+Input format :
+The first line contains an integer N, representing the window size
+
+The second line contains an integer T, representing the total number of frames
+
+The third line contains T space-separated integers representing the frame values to be sent
+
+Output format :
+The output prints the following:
+
+
+
+"[Receiver] Waiting for sender..."
+
+"[Receiver] Connected to sender."
+
+Next T lines: [Receiver] Received: <frame_value> for each received frame
+
+Line after receiver setup: "[Sender] Connected to receiver."
+
+Line after that: "Sender is awaiting ACK after sending <N> frames:"
+
+For each window of sent frames, print a line:
+
+"<frame1> <frame2> ... followed by - Frame <last_frame_index> sent (index starts from 1)"
+
+
+
+If the final window has fewer than N frames, print only the frame values without the - Frame message
+
+
+
+Refer to the sample output for the formatting specifications.
+
+Code constraints :
+1 ≤ N ≤ 10
+
+1 ≤ T ≤ 10
+
+Frame values are integers between 1 and 103
+
+The sender waits for an acknowledgment after each individual frame
+
+All frames are guaranteed to be received and acknowledged in order
+
+The final window may be incomplete and should not display the - Frame suffix if so
+
+Sample test cases :
+Input 1 :
+2
+9
+8 9 7 2 12 34 23 65 16
+Output 1 :
+[Receiver] Waiting for sender...
+[Receiver] Connected to sender.
+[Receiver] Received: 8
+[Receiver] Received: 9
+[Receiver] Received: 7
+[Receiver] Received: 2
+[Receiver] Received: 12
+[Receiver] Received: 34
+[Receiver] Received: 23
+[Receiver] Received: 65
+[Receiver] Received: 16
+[Sender] Connected to receiver.
+Sender is awaiting ACK after sending 2 frames:
+8 9 - Frame 2 sent
+7 2 - Frame 4 sent
+12 34 - Frame 6 sent
+23 65 - Frame 8 sent
+16 
+Input 2 :
+4
+7 
+6 8 9 3 4 2 1
+Output 2 :
+[Receiver] Waiting for sender...
+[Receiver] Connected to sender.
+[Receiver] Received: 6
+[Receiver] Received: 8
+[Receiver] Received: 9
+[Receiver] Received: 3
+[Receiver] Received: 4
+[Receiver] Received: 2
+[Receiver] Received: 1
+[Sender] Connected to receiver.
+Sender is awaiting ACK after sending 4 frames:
+6 8 9 3 - Frame 4 sent
+4 2 1 
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Ravi is learning about reliable data transmission and decides to simulate the Sliding Window Protocol using TCP sockets for a beginner-friendly networking project. He writes a program where the parent process acts as the sender (client) and the child process acts as the receiver (server). The sender sends frames in chunks defined by a window size, and the receiver sends back an acknowledgment (ACK) for each frame. 
+
+
+
+Write a program to ensure that Ravi’s sender transmits all frames correctly in windows, and the receiver responds with acknowledgments for each frame, using TCP sockets to implement the protocol.
+
+Input format :
+The first line contains an integer N, representing the total number of frames to send
+
+The second line contains an integer W, representing the size of the sliding window
+
+Output format :
+The output prints multiple lines from both the Receiver and Sender processes. The format of the output should follow this structure:
+
+
+
+Receiver-side messages:
+
+[Receiver] Waiting for sender...
+
+[Receiver] Connected to sender.
+
+[Receiver] Received: Frame 0
+
+[Receiver] Received: Frame 1
+
+...
+
+[Receiver] Received: Frame N-1
+
+
+
+Sender-side messages:
+
+[Sender] Connected to receiver.
+
+
+
+[Sender] Sending window:
+
+[Sender] Received: ACK for frame 0
+
+[Sender] Received: ACK for frame 1
+
+...
+
+[Sender] Sending window:
+
+[Sender] Received: ACK for frame N-1
+
+
+
+The Sender prints "Sending window:" before sending each batch of frames up to the window size.
+
+Each frame is acknowledged individually by the receiver and printed as ACK for frame X.
+
+
+
+Refer to the sample output for the formatting specifications.
+
+
+
+Code constraints :
+1 ≤ N ≤ 100
+
+1 ≤ W ≤ N
+
+PORT 9090
+
+MAX 1024
+
+Sample test cases :
+Input 1 :
+6
+3
+Output 1 :
+[Receiver] Waiting for sender...
+[Receiver] Connected to sender.
+[Receiver] Received: Frame 0
+[Receiver] Received: Frame 1
+[Receiver] Received: Frame 2
+[Receiver] Received: Frame 3
+[Receiver] Received: Frame 4
+[Receiver] Received: Frame 5
+
+[Sender] Connected to receiver.
+
+[Sender] Sending window:
+[Sender] Received: ACK for frame 0
+[Sender] Received: ACK for frame 1
+[Sender] Received: ACK for frame 2
+
+[Sender] Sending window:
+[Sender] Received: ACK for frame 3
+[Sender] Received: ACK for frame 4
+[Sender] Received: ACK for frame 5
+Input 2 :
+3
+1
+Output 2 :
+[Receiver] Waiting for sender...
+[Receiver] Connected to sender.
+[Receiver] Received: Frame 0
+[Receiver] Received: Frame 1
+[Receiver] Received: Frame 2
+
+[Sender] Connected to receiver.
+
+[Sender] Sending window:
+[Sender] Received: ACK for frame 0
+
+[Sender] Sending window:
+[Sender] Received: ACK for frame 1
+
+[Sender] Sending window:
+[Sender] Received: ACK for frame 2
